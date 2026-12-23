@@ -1,25 +1,29 @@
 # Agent Harness
 
-My public playground for agent skills, rules and the harness that runs them.
+How I work with AI agents: the rules, skills and hooks I use every day, in one place. My own needs decide what goes in; copy what
+fits yours.
 
 AI agents are good at making code work. They are less good at asking **"does this code need to exist?"** The aim here is the
 smallest safe, justified change that satisfies the requirements.
 
 ## Skills
 
+In the order of a task: agree on it, finish it, review it. `/deslop` stands apart, for complexity that is already there.
+
 | Skill | Use it to |
 | --- | --- |
+| [`/write-requirements`](skills/write-requirements/SKILL.md) | Turn an idea into a requirement an agent can finish while you are away |
 | [`/rgrv`](skills/rgrv/SKILL.md) | Implement or change something: discover, reuse, RED → GREEN → REDUCE → VERIFY |
-| [`/deslop`](skills/deslop/SKILL.md) | Remove complexity a project has already accumulated, with evidence before deletion |
 | [`/low-level`](skills/low-level/SKILL.md) | Write systems, embedded and GPU code that serves the hardware |
 | [`/short-branches`](skills/short-branches/SKILL.md) | Work with one task, branch, worktree and session at a time, and a lock around heavy jobs |
 | [`/tech-lead-review`](skills/tech-lead-review/SKILL.md) | Review a PR or branch and get one verdict: Approve, Request changes or Rethink |
-| [`/write-requirements`](skills/write-requirements/SKILL.md) | Turn an idea into a requirement an agent can finish while you are away |
+| [`/deslop`](skills/deslop/SKILL.md) | Remove complexity a project has already accumulated, with evidence before deletion |
 
 `rgrv`, `deslop` and `low-level` work with any language and agent. The rest is written for Claude Code.
 
 ## Rules
 
+- [`working-together.md`](rules/working-together.md): look from above before digging in, and how a task goes from idea to merge.
 - [`engineering.md`](rules/engineering.md): my defaults for code, commits, Make, pre-commit and Docker. Change them to fit your own.
 - [`fifteen-minutes.md`](rules/fifteen-minutes.md): an agent stops 15 minutes after your last message, or at the limit you write in
   it, such as `for max 52min`. The hook [`fifteen_minutes.py`](hooks/fifteen_minutes.py) enforces it.
