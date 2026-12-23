@@ -42,11 +42,10 @@ up, after 60 minutes at most.
 For Claude Code, from this folder. This overwrites installed copies of the same files:
 
 ```sh
-mkdir -p ~/.claude/skills ~/.claude/rules ~/.claude/hooks
-cp -a skills/. ~/.claude/skills/
-cp rules/*.md ~/.claude/rules/
-cp -a hooks/. ~/.claude/hooks/
+make install
 ```
+
+`make drift` lists the files that differ from the installed ones, and `make` shows every target.
 
 To enforce the time limit, register `~/.claude/hooks/fifteen_minutes.py` in `~/.claude/settings.json` for `UserPromptSubmit` and
 `PreToolUse`.
