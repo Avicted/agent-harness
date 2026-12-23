@@ -1,0 +1,18 @@
+PRE_COMMIT ?= prek
+FROM_REF ?= origin/master
+TO_REF ?= HEAD
+
+## pre-commit-run@Pre-commit: check every file
+.PHONY: pre-commit-run
+pre-commit-run:
+	$(PRE_COMMIT) run --all-files
+
+## pre-commit-pr-run@Pre-commit: check the files changed between FROM_REF and TO_REF
+.PHONY: pre-commit-pr-run
+pre-commit-pr-run:
+	$(PRE_COMMIT) run --from-ref $(FROM_REF) --to-ref $(TO_REF)
+
+## pre-commit-install@Pre-commit: check each commit and its message from now on
+.PHONY: pre-commit-install
+pre-commit-install:
+	$(PRE_COMMIT) install --hook-type pre-commit --hook-type commit-msg
