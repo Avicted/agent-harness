@@ -1,0 +1,16 @@
+FROM python:3.14-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
+
+# hadolint ignore=DL3008
+RUN <<EOF
+    set -eu
+    apt-get update
+    apt-get install -y --no-install-recommends git shellcheck
+    rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir prek==0.5.10
+    # The container runs as your user, who does not own the mounted repository in every setup.
+    git config --system --add safe.directory '*'
+EOF
+
+COPY --from=ghcr.io/hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d /bin/hadolint /usr/local/bin/hadolint
+COPY --from=ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f /usr/bin/gitleaks /usr/local/bin/gitleaks
+COPY --from=ghcr.io/avicted/conventional-commits:v1.1.0@sha256:aa84170cf7a56d5c2fa322c70ae7462e11ef0ef6eb9a740afb29887b1183d485 /conventional-commits /usr/local/bin/conventional-commits
