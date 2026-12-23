@@ -47,10 +47,10 @@ help:
 
 ## Pre-commit
 
-- Every repo uses pre-commit hooks. `pre-commit` and `prek` are interchangeable: `PRE_COMMIT ?= prek`, and nothing in the config that
-  only one of them understands.
+- Every repo has pre-commit checks, run by `prek` in a development image pinned by digest. Nothing is installed on the host: no
+  tools, and no git hooks unless the user asks for them.
 - The targets live in `Makefile.pre-commit`, with `FROM_REF ?= origin/<trunk>` and `TO_REF ?= HEAD`: at least `pre-commit-run` (every
-  file), `pre-commit-pr-run` (the range) and `pre-commit-install`.
+  file) and `pre-commit-pr-run` (the range, and its commit messages).
 - The least set of hooks: the built-in `pre-commit-hooks` (trailing-whitespace, end-of-file-fixer, check-yaml,
   check-merge-conflict, mixed-line-ending with `--fix=lf`) and hadolint. Add gitleaks, shellcheck, the language's formatter and a
   Conventional Commits check where they apply.
