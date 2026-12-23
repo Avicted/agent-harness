@@ -46,6 +46,7 @@ make install
 ```
 
 `make drift` lists the files that differ from the installed ones, and `make` shows every target.
+`make pre-commit-pr-run` checks a branch before its PR; it needs only Docker.
 
 To enforce the time limit, register `~/.claude/hooks/fifteen_minutes.py` in `~/.claude/settings.json` for `UserPromptSubmit` and
 `PreToolUse`.

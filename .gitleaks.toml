@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+# prek's downloads are not part of this repository.
+[[allowlists]]
+paths = ['''^\.cache/''']

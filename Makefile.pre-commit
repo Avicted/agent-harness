@@ -1,18 +1,23 @@
-PRE_COMMIT ?= prek
 FROM_REF ?= origin/master
 TO_REF ?= HEAD
+DEV_IMAGE ?= agent-harness-dev
 
-## pre-commit-run@Pre-commit: check every file
+# Mounted at their host paths, because a git worktree refers to its repository by absolute path.
+GIT_DIRECTORY = $(shell git rev-parse --path-format=absolute --git-common-dir)
+IN_IMAGE = docker run --rm --init --user "$$(id -u):$$(id -g)" -e HOME="$(CURDIR)/.cache" \
+	-v "$(CURDIR):$(CURDIR)" -v "$(GIT_DIRECTORY):$(GIT_DIRECTORY)" -w "$(CURDIR)" $(DEV_IMAGE)
+
+.PHONY: dev-image
+dev-image:
+	@docker build --quiet --tag $(DEV_IMAGE) - < docker/Dockerfile.dev >/dev/null
+
+## pre-commit-run@Pre-commit: check every file, new ones too
 .PHONY: pre-commit-run
-pre-commit-run:
-	$(PRE_COMMIT) run --all-files
+pre-commit-run: dev-image
+	$(IN_IMAGE) sh -c 'git ls-files -z -co --exclude-standard | xargs -0 prek run --show-diff-on-failure --files'
 
-## pre-commit-pr-run@Pre-commit: check the files changed between FROM_REF and TO_REF
+## pre-commit-pr-run@Pre-commit: check the files and commit messages from FROM_REF to TO_REF
 .PHONY: pre-commit-pr-run
-pre-commit-pr-run:
-	$(PRE_COMMIT) run --from-ref $(FROM_REF) --to-ref $(TO_REF)
-
-## pre-commit-install@Pre-commit: check each commit and its message from now on
-.PHONY: pre-commit-install
-pre-commit-install:
-	$(PRE_COMMIT) install --hook-type pre-commit --hook-type commit-msg
+pre-commit-pr-run: dev-image
+	$(IN_IMAGE) prek run --show-diff-on-failure --from-ref $(FROM_REF) --to-ref $(TO_REF)
+	$(IN_IMAGE) sh -c "git log --no-merges --format='%h %s' $(FROM_REF)..$(TO_REF) | conventional-commits"
