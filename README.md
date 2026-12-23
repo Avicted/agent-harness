@@ -1,6 +1,7 @@
-# RGRV Agent Skills
+# Agent Harness
 
-Agent Skills and rules for keeping AI-generated code **small, reusable, and maintainable**.
+My public playground for agent skills, rules and the harness that runs them. The aim is AI-generated code that stays
+**small, reusable, and maintainable**.
 
 ## The problem
 
@@ -12,7 +13,7 @@ They're much less good at asking:
 
 They tend to reinvent existing functionality, add unnecessary abstractions, over-engineer tests, and turn small changes into large diffs.
 
-These skills are designed to counter that.
+The skills and rules here are designed to counter that.
 
 ## Skills
 
