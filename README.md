@@ -1,6 +1,6 @@
 # RGRV Agent Skills
 
-Two language-agnostic Agent Skills for keeping AI-generated code **small, reusable, and maintainable**.
+Agent Skills and rules for keeping AI-generated code **small, reusable, and maintainable**.
 
 ## The problem
 
@@ -54,6 +54,27 @@ It is not a license to rewrite the project.
 
 **Evidence before deletion.**
 
+---
+
+### SHORT-BRANCHES
+
+One task, one short-lived branch, one git worktree, one session. Tests, builds, benchmarks and anything that opens a window take a
+lock, so that only one runs at a time on the machine.
+
+Written for Claude Code. The lock needs `flock` (util-linux), which macOS does not have.
+
+---
+
+### TECH-LEAD-REVIEW
+
+Reviews a PR, a branch or uncommitted work against the skills and rules here, and ends in one verdict:
+**Approve**, **Request changes** or **Rethink**. It does not edit code, and posts only when asked.
+
+## Rules
+
+`rules/engineering.md` holds personal defaults for every project: code, commits, Make, pre-commit and Docker. Change them to fit your
+own.
+
 ## The goal
 
 Not:
@@ -82,7 +103,16 @@ Verify.
 
 ## Installation
 
-Copy the `skills/rgrv` folder into your agent's `skills` folder.
+For Claude Code, from this repository's folder:
+
+```sh
+mkdir -p ~/.claude/skills ~/.claude/rules
+cp -a skills/. ~/.claude/skills/
+cp rules/engineering.md ~/.claude/rules/
+```
+
+This overwrites the installed copies of the same files. For another agent, copy the folders you want into its `skills` folder.
+`tech-lead-review` reads the other three, so keep them side by side.
 
 ## Usage
 
@@ -98,7 +128,19 @@ For cleaning up accumulated complexity:
 /deslop
 ```
 
-The skills are intentionally **language- and framework-agnostic**. They rely on the agent discovering and using the capabilities already present in the target project.
+For starting or finishing a branch:
+
+```text
+/short-branches
+```
+
+For a review before merging:
+
+```text
+/tech-lead-review <PR number or branch>
+```
+
+`rgrv` and `deslop` are intentionally **language- and framework-agnostic**. They rely on the agent discovering and using the capabilities already present in the target project.
 
 ## Philosophy
 
