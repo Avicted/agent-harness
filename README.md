@@ -70,7 +70,21 @@ Written for Claude Code. The lock needs `flock` (util-linux), which macOS does n
 Reviews a PR, a branch or uncommitted work against the skills and rules here, and ends in one verdict:
 **Approve**, **Request changes** or **Rethink**. It does not edit code, and posts only when asked.
 
+---
+
+### WRITE-REQUIREMENTS
+
+Turns an idea, even a vague one, into a requirement an agent can carry out while you are away: decisions settled first, acceptance
+checks a command can prove, a time limit, and conditions to stop.
+
+`scripts/unattended.sh <minutes> <worktree name> <requirement file>` runs one Claude Code agent on it, and stops the agent and
+everything it started when the time is up. It needs Linux with systemd.
+
 ## Rules
+
+`rules/fifteen-minutes.md` is the time law: an agent works for at most 15 minutes after your last message, or for the limit you write
+in it: `for max 52min` or `for max 1h`. Over an hour, a guard against typos asks for `for max 1h 30min confirmed`, and four hours is the most. Any other wording counts as no limit, and the hook shows what it read. `hooks/fifteen_minutes.py` enforces it in Claude Code by refusing tool calls when the time is
+up. Register it in `~/.claude/settings.json` for `UserPromptSubmit` and `PreToolUse`.
 
 `rules/engineering.md` holds personal defaults for every project: code, commits, Make, pre-commit and Docker. Change them to fit your
 own.
@@ -106,13 +120,14 @@ Verify.
 For Claude Code, from this repository's folder:
 
 ```sh
-mkdir -p ~/.claude/skills ~/.claude/rules
+mkdir -p ~/.claude/skills ~/.claude/rules ~/.claude/hooks
 cp -a skills/. ~/.claude/skills/
-cp rules/engineering.md ~/.claude/rules/
+cp rules/*.md ~/.claude/rules/
+cp -a hooks/. ~/.claude/hooks/
 ```
 
 This overwrites the installed copies of the same files. For another agent, copy the folders you want into its `skills` folder.
-`tech-lead-review` reads the other three, so keep them side by side.
+`tech-lead-review` reads `rgrv`, `deslop` and `short-branches`, so keep them side by side.
 
 ## Usage
 
@@ -138,6 +153,12 @@ For a review before merging:
 
 ```text
 /tech-lead-review <PR number or branch>
+```
+
+For a requirement to hand over:
+
+```text
+/write-requirements <your idea>
 ```
 
 `rgrv` and `deslop` are intentionally **language- and framework-agnostic**. They rely on the agent discovering and using the capabilities already present in the target project.
