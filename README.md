@@ -11,11 +11,12 @@ smallest safe, justified change that satisfies the requirements.
 | --- | --- |
 | [`/rgrv`](skills/rgrv/SKILL.md) | Implement or change something: discover, reuse, RED → GREEN → REDUCE → VERIFY |
 | [`/deslop`](skills/deslop/SKILL.md) | Remove complexity a project has already accumulated, with evidence before deletion |
+| [`/low-level`](skills/low-level/SKILL.md) | Write systems, embedded and GPU code that serves the hardware |
 | [`/short-branches`](skills/short-branches/SKILL.md) | Work with one task, branch, worktree and session at a time, and a lock around heavy jobs |
 | [`/tech-lead-review`](skills/tech-lead-review/SKILL.md) | Review a PR or branch and get one verdict: Approve, Request changes or Rethink |
 | [`/write-requirements`](skills/write-requirements/SKILL.md) | Turn an idea into a requirement an agent can finish while you are away |
 
-`rgrv` and `deslop` work with any language and agent. The rest is written for Claude Code.
+`rgrv`, `deslop` and `low-level` work with any language and agent. The rest is written for Claude Code.
 
 ## Rules
 

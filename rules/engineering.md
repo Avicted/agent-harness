@@ -11,6 +11,8 @@ so and propose a separate change; do not mix the clean-up into the task at hand.
 - Keep cognitive complexity low. Plain code that a reviewer understands at first reading beats clever code.
 - Text files are LF, never CRLF; a new repo gets a `.gitattributes` with `* text=auto eol=lf`. Linux is the default target; Windows
   only where the project says so.
+- When low-level code is in scope, use the `low-level` skill before planning, writing or reviewing it, and follow it. In scope:
+  systems, embedded, engine, GPU, shader, SIMD, allocator and driver code, and any code whose goal is speed, in any language.
 
 ## Life cycle
 
