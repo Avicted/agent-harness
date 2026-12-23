@@ -21,7 +21,8 @@ The project's own CLAUDE.md, Makefile and scripts come first. This fills in what
 1. The main checkout is for planning, questions and review. Written plans or orders are committed and on the trunk before a worktree
    needs them: a new worktree only has committed files.
 2. Start a task with `claude --worktree <slug>` in the repository, or make the worktree with the project's own command when it has
-   one. The branch comes off an up-to-date trunk and is named the project's way (`feature/<slug>`, `chore/<slug>`).
+   one. The branch comes off an up-to-date trunk and is named the project's way (`feature/<slug>`, `chore/<slug>`): if the
+   tool gave it another name, rename it with `git branch -m <name>` before the first commit.
 3. A task that changes two repositories gets a worktree in each, and the build is pointed at the matching pair.
 4. Keep the branch to one reviewable change, living hours or a day or two. If it grows, stop and propose a split.
 5. Finish: the project's verification passes, the diff is read once from top to bottom, then report. The user pushes, opens or merges
@@ -40,9 +41,13 @@ machine, whatever the number of sessions and worktrees. Results measured beside 
       ~/.claude/skills/short-branches/scripts/serial.sh <lock> <command> [args...]
 
   Use the lock `heavy` for tests, builds and benchmarks, and `screen` for whatever opens a window. A command that does both takes
-  `heavy` only on the outside: `serial.sh heavy serial.sh screen <command>`, always in that order.
+  `heavy` on the outside, always in that order, with the full path both times:
+
+      serial=~/.claude/skills/short-branches/scripts/serial.sh; "$serial" heavy "$serial" screen <command>
+
 - It waits its turn, prints one line while waiting, and returns the command's own exit code. Set `SERIAL_WAIT=<seconds>` to give up
   with exit code 75.
+- A server or daemon the command leaves in the background keeps the lock. Stop it when the job is done.
 - One launch per lock, not a whole series, so that others get their turn.
 - Never start two heavy commands in one parallel tool call, and never kill a process this session did not start to get a turn.
 - A suite may still use its own workers inside its turn, unless the project says its tests must run one by one.
