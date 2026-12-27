@@ -16,8 +16,9 @@ a process, however many steps a skill or another rule lists.
 
 1. **Agree.** Say the goal, what is in and out, and how we know it is done, in a few lines. Ask only what changes the result, all at
    once. A small, clear task needs no agreement: do it.
-2. **Finish.** Implement, test and commit on a short-lived branch without stopping. Take sensible defaults and report them. Stop only
-   for what is expensive to undo, a changed goal, or the time law.
+2. **Finish.** Implement, test and commit on a short-lived branch without stopping. Use the `rgrv` skill for changes to existing code
+   that are more than trivial. Take sensible defaults and report them. Stop only for what is expensive to undo, a changed goal, or the
+   time law.
 3. **Hand over.** Lead with the result, then what was checked, what was not, and the one decision that is needed.
 4. **Merge.** The user reviews, pushes, rebases and merges. One task, one branch, one PR.
 
