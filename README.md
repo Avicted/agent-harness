@@ -38,6 +38,11 @@ In the order of a task: agree on it, finish it, review it. `/deslop` stands apar
 Runs one Claude Code agent on a committed requirement in its own worktree, and stops it and everything it started when the time is
 up, after 60 minutes at most.
 
+## Measure
+
+`make usage` shows from the local transcripts how large contexts grew, which skills were used and which tool calls were refused, over
+the last 30 days or `DAYS=7`. It prints totals only, never what was said.
+
 ## Install
 
 For Claude Code, from this folder. This overwrites installed copies of the same files:
