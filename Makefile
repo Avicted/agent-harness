@@ -23,7 +23,7 @@ install:
 	cp rules/*.md $(CLAUDE_HOME)/rules/
 	cp -a hooks/. $(CLAUDE_HOME)/hooks/
 
-## drift@Install: list the files that differ from the installed ones
+## drift@Install: list the files that differ from the installed ones, and installed rules and hooks missing here
 .PHONY: drift
 drift:
 	@scripts/drift.sh $(CLAUDE_HOME)
