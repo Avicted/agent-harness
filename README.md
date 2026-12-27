@@ -25,6 +25,7 @@ In the order of a task: agree on it, finish it, review it. `/deslop` stands apar
 
 - [`working-together.md`](rules/working-together.md): look from above before digging in, and how a task goes from idea to merge.
 - [`engineering.md`](rules/engineering.md): my defaults for code, commits, Make, pre-commit and Docker. Change them to fit your own.
+  The hook [`no_ai_co_author.py`](hooks/no_ai_co_author.py) refuses commits that name Claude as co-author.
 - [`fifteen-minutes.md`](rules/fifteen-minutes.md): an agent stops 15 minutes after your last message, or at the limit you write in
   it, such as `for max 52min`. The hook [`fifteen_minutes.py`](hooks/fifteen_minutes.py) enforces it.
 
@@ -50,6 +51,9 @@ make install
 
 To enforce the time limit, register `~/.claude/hooks/fifteen_minutes.py` in `~/.claude/settings.json` for `UserPromptSubmit` and
 `PreToolUse`.
+
+To keep Claude out of your commits' co-authors, register `~/.claude/hooks/no_ai_co_author.py` for `PreToolUse` with the matcher
+`Bash|Write|Edit`.
 
 For another agent, copy the skills you want into its skills folder. Keep `rgrv`, `deslop` and `short-branches` next to
 `tech-lead-review`, which reads them.
