@@ -46,7 +46,8 @@ For Claude Code, from this folder. This overwrites installed copies of the same 
 make install
 ```
 
-`make drift` lists the files that differ from the installed ones, and `make` shows every target.
+`make drift` lists the files that differ from the installed ones, and installed rules and hooks that are not in this
+repository. `make` shows every target.
 `make pre-commit-pr-run` checks a branch before its PR; it needs only Docker.
 
 To enforce the time limit, register `~/.claude/hooks/fifteen_minutes.py` in `~/.claude/settings.json` for `UserPromptSubmit` and
@@ -54,6 +55,9 @@ To enforce the time limit, register `~/.claude/hooks/fifteen_minutes.py` in `~/.
 
 To keep Claude out of your commits' co-authors, register `~/.claude/hooks/no_ai_co_author.py` for `PreToolUse` with the matcher
 `Bash|Write|Edit`.
+
+To get a desktop notification when Claude is done or needs an answer, register `~/.claude/hooks/waiting_notice.py` for `Stop`, and for
+`Notification` with the matcher `permission_prompt|elicitation_dialog`. It needs `notify-send`.
 
 For another agent, copy the skills you want into its skills folder. Keep `rgrv`, `deslop` and `short-branches` next to
 `tech-lead-review`, which reads them.
