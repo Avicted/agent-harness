@@ -16,6 +16,7 @@ In the order of a task: agree on it, finish it, review it. `/deslop` stands apar
 | [`/rgrv`](skills/rgrv/SKILL.md) | Implement or change something: discover, reuse, RED → GREEN → REDUCE → VERIFY |
 | [`/low-level`](skills/low-level/SKILL.md) | Write systems, embedded and GPU code that serves the hardware |
 | [`/short-branches`](skills/short-branches/SKILL.md) | Work with one task, branch, worktree and session at a time, and a lock around heavy jobs |
+| [`/handover`](skills/handover/SKILL.md) | Save where the work stands, so that you can `/clear` and continue in a fresh session |
 | [`/tech-lead-review`](skills/tech-lead-review/SKILL.md) | Review a PR or branch and get one verdict: Approve, Request changes or Rethink |
 | [`/deslop`](skills/deslop/SKILL.md) | Remove complexity a project has already accumulated, with evidence before deletion |
 
@@ -63,6 +64,9 @@ To keep Claude out of your commits' co-authors, register `~/.claude/hooks/no_ai_
 
 To get a desktop notification when Claude is done or needs an answer, register `~/.claude/hooks/waiting_notice.py` for `Stop`, and for
 `Notification` with the matcher `permission_prompt|elicitation_dialog`. It needs `notify-send`.
+
+To be told when a long context makes `/handover` and `/clear` worth it, register `~/.claude/hooks/context_nudge.py` for `Stop`. Only
+you see the message, at 150k tokens and at every further 50k.
 
 For another agent, copy the skills you want into its skills folder. Keep `rgrv`, `deslop` and `short-branches` next to
 `tech-lead-review`, which reads them.
