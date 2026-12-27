@@ -22,6 +22,8 @@ so and propose a separate change; do not mix the clean-up into the task at hand.
   trunk.
 - Commits are small, atomic and follow Conventional Commits. `fix` is only for repairing the product for its end user; a repair to
   tests, CI, tooling or docs is `test`, `ci`, `build`, `chore` or `docs`.
+- Never name an AI as author or co-author of a commit: no `Co-Authored-By` line for Claude, even when the repository's older commits
+  have one.
 - A PR is one small story that is easy to follow: the commits read in order, and the description says what changes for whom and why.
 
 ## Make
